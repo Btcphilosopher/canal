@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAE / Oman Canal Bypass — Infrastructure Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #0a1628;
+    --navy-mid:   #112240;
+    --navy-light: #1a3a5c;
+    --gold:       #c8960c;
+    --gold-light: #e8b84b;
+    --cream:      #f5f0e8;
+    --white:      #ffffff;
+    --muted:      #8a9ab5;
+    --border:     rgba(200,150,12,0.25);
+    --text-body:  #c8d4e4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text-body);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* ─── NAV ───────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4rem;
+    height: 64px;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all .3s;
+  }
+  .nav-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em;
+    color: var(--gold); text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em;
+    color: var(--muted); text-decoration: none; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-tag {
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em;
+    color: var(--navy); background: var(--gold);
+    padding: 3px 10px; border-radius: 2px; text-transform: uppercase;
+  }
+
+  /* ─── HERO ──────────────────────────────────────────────── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 6rem 6rem;
+    overflow: hidden;
+  }
+
+  /* Animated background grid */
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(26,58,92,0.6) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200,150,12,0.08) 0%, transparent 60%),
+      var(--navy);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(200,150,12,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,150,12,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  /* Canal SVG map illustration */
+  .hero-map {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 55%; opacity: 0.18;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-map svg { width: 100%; height: 100%; }
+
+  /* Animated canal route line */
+  .canal-path {
+    stroke-dasharray: 800;
+    stroke-dashoffset: 800;
+    animation: drawPath 3s ease-out 0.5s forwards;
+  }
+  @keyframes drawPath {
+    to { stroke-dashoffset: 0; }
+  }
+
+  .hero-eyebrow {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+  .hero-eyebrow-line {
+    width: 48px; height: 1px; background: var(--gold);
+  }
+  .hero-eyebrow span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.3em;
+    color: var(--gold); text-transform: uppercase;
+  }
+
+  .hero-title {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 300; line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 0.2em;
+    opacity: 0; animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gold-light);
+  }
+
+  .hero-subtitle {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 300; font-style: italic;
+    color: var(--muted); margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: flex; gap: 0; margin-bottom: 3rem;
+    opacity: 0; animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+  .hero-stat {
+    padding: 1.5rem 3rem 1.5rem 0;
+    border-right: 1px solid var(--border);
+    margin-right: 3rem;
+  }
+  .hero-stat:last-child { border-right: none; }
+  .hero-stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; font-weight: 600; color: var(--gold);
+    line-height: 1; display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em;
+    color: var(--muted); text-transform: uppercase; margin-top: 0.3rem; display: block;
+  }
+
+  .hero-cta {
+    position: relative; z-index: 2;
+    display: flex; gap: 1rem; align-items: center;
+    opacity: 0; animation: fadeUp 0.8s ease 1s forwards;
+  }
+  .btn-primary {
+    padding: 0.8rem 2.2rem;
+    background: var(--gold); color: var(--navy);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; text-decoration: none; border: none; cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-ghost {
+    padding: 0.8rem 2.2rem;
+    border: 1px solid var(--border); color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; text-decoration: none; cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* Scroll indicator */
+  .scroll-ind {
+    position: absolute; bottom: 2rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0; animation: fadeIn 1s ease 1.5s forwards;
+  }
+  .scroll-ind span {
+    font-size: 0.6rem; letter-spacing: 0.3em; color: var(--muted); text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  /* ─── SECTIONS ──────────────────────────────────────────── */
+  section {
+    max-width: 1200px; margin: 0 auto;
+    padding: 6rem 4rem;
+  }
+  section.full { max-width: 100%; padding: 6rem; }
+  section.tight { padding-top: 3rem; padding-bottom: 3rem; }
+
+  .section-header {
+    display: flex; align-items: flex-start; gap: 2rem;
+    margin-bottom: 3rem;
+  }
+  .section-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 300; color: rgba(200,150,12,0.15);
+    line-height: 1; flex-shrink: 0; margin-top: -1rem;
+    user-select: none;
+  }
+  .section-head-text h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 400; color: var(--white); line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+  .section-head-text p {
+    font-size: 0.85rem; color: var(--muted); max-width: 60ch;
+  }
+  .gold-rule {
+    width: 48px; height: 2px; background: var(--gold); margin-bottom: 1rem;
+  }
+
+  /* ─── EXECUTIVE SUMMARY BAND ───────────────────────────── */
+  .exec-band {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .exec-band-inner {
+    max-width: 1200px; margin: 0 auto;
+    padding: 5rem 4rem;
+  }
+  .exec-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .exec-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.3em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .exec-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 300; line-height: 1.8;
+    color: var(--text-body);
+  }
+  .exec-meta { display: flex; flex-direction: column; gap: 1rem; }
+  .exec-meta-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(200,150,12,0.1);
+  }
+  .exec-meta-row:last-child { border-bottom: none; }
+  .exec-meta-key {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .exec-meta-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; font-weight: 600; color: var(--white);
+  }
+
+  /* ─── KPI CARDS ─────────────────────────────────────────── */
+  .kpi-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+    margin: 4rem 0;
+  }
+  .kpi-card {
+    background: var(--navy-mid);
+    padding: 2.5rem;
+    transition: background .2s;
+    cursor: default;
+  }
+  .kpi-card:hover { background: var(--navy-light); }
+  .kpi-card-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 600; color: var(--gold);
+    display: block; margin-bottom: 0.3rem;
+  }
+  .kpi-card-label {
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.2em;
+    color: var(--muted); text-transform: uppercase; display: block;
+  }
+  .kpi-card-desc {
+    margin-top: 1rem; font-size: 0.8rem; color: var(--muted); line-height: 1.5;
+  }
+
+  /* ─── ROUTE TABLE ────────────────────────────────────────── */
+  .data-table {
+    width: 100%; border-collapse: collapse;
+    margin: 2rem 0; font-size: 0.85rem;
+  }
+  .data-table th {
+    background: var(--navy-light);
+    color: var(--gold); font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600; font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; padding: 1rem 1.2rem;
+    text-align: left; border-bottom: 1px solid var(--border);
+  }
+  .data-table td {
+    padding: 0.9rem 1.2rem; color: var(--text-body);
+    border-bottom: 1px solid rgba(200,150,12,0.08);
+    vertical-align: top;
+  }
+  .data-table tr:hover td { background: rgba(200,150,12,0.04); }
+  .data-table .total-row td {
+    background: var(--navy-light); color: var(--white);
+    font-weight: 500; border-top: 1px solid var(--border);
+  }
+  .data-table .total-row .gold { color: var(--gold); font-weight: 600; }
+  .tag-high {
+    display: inline-block; padding: 2px 8px; font-size: 0.65rem;
+    font-weight: 700; letter-spacing: 0.1em;
+    background: rgba(220,80,60,0.15); color: #e05040;
+    border: 1px solid rgba(220,80,60,0.3); text-transform: uppercase;
+  }
+  .tag-med {
+    display: inline-block; padding: 2px 8px; font-size: 0.65rem;
+    font-weight: 700; letter-spacing: 0.1em;
+    background: rgba(200,150,12,0.15); color: var(--gold);
+    border: 1px solid rgba(200,150,12,0.3); text-transform: uppercase;
+  }
+
+  /* ─── TWO-COL LAYOUT ─────────────────────────────────────── */
+  .two-col {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: start;
+  }
+  .three-col {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  }
+
+  /* ─── WORKSTREAM CARDS ───────────────────────────────────── */
+  .workstream {
+    border: 1px solid var(--border); padding: 2rem;
+    transition: border-color .2s, transform .2s;
+    cursor: default;
+  }
+  .workstream:hover {
+    border-color: var(--gold); transform: translateY(-2px);
+  }
+  .workstream-icon {
+    font-size: 1.8rem; margin-bottom: 1rem;
+  }
+  .workstream h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 600; color: var(--white);
+    margin-bottom: 0.8rem;
+  }
+  .workstream p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── GEOPOLITICS ────────────────────────────────────────── */
+  .geo-card {
+    background: var(--navy-mid); border-left: 3px solid var(--gold);
+    padding: 2rem; margin-bottom: 1.2rem;
+    display: grid; grid-template-columns: 140px 1fr; gap: 2rem; align-items: start;
+    transition: background .2s;
+  }
+  .geo-card:hover { background: var(--navy-light); }
+  .geo-actor {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.15em;
+    color: var(--gold); text-transform: uppercase;
+  }
+  .geo-stance {
+    font-size: 0.65rem; color: var(--muted); margin-top: 0.3rem;
+  }
+  .geo-text { font-size: 0.85rem; line-height: 1.65; color: var(--text-body); }
+
+  /* ─── ROADMAP ────────────────────────────────────────────── */
+  .roadmap { position: relative; padding-left: 3rem; }
+  .roadmap::before {
+    content: '';
+    position: absolute; left: 8px; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .roadmap-item {
+    position: relative; margin-bottom: 3rem;
+    opacity: 0; transform: translateX(-10px);
+    transition: opacity .5s, transform .5s;
+  }
+  .roadmap-item.visible { opacity: 1; transform: translateX(0); }
+  .roadmap-dot {
+    position: absolute; left: -2.75rem; top: 4px;
+    width: 12px; height: 12px;
+    border: 2px solid var(--gold); background: var(--navy);
+    border-radius: 50%;
+  }
+  .roadmap-phase {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.25em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 0.3rem;
+  }
+  .roadmap-time {
+    font-size: 0.75rem; color: var(--muted); margin-bottom: 0.6rem;
+  }
+  .roadmap-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem;
+  }
+  .roadmap-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── REVENUE SCENARIOS ──────────────────────────────────── */
+  .scenario-card {
+    border: 1px solid var(--border); padding: 2rem;
+    position: relative; overflow: hidden;
+    transition: border-color .2s;
+  }
+  .scenario-card.base { border-color: rgba(200,150,12,0.5); }
+  .scenario-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--border);
+  }
+  .scenario-card.base::before { background: var(--gold); }
+  .scenario-badge {
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; margin-bottom: 1rem; display: inline-block;
+    padding: 2px 8px;
+    background: rgba(200,150,12,0.1); color: var(--gold); border: 1px solid var(--border);
+  }
+  .scenario-card.base .scenario-badge {
+    background: rgba(200,150,12,0.2); border-color: var(--gold);
+  }
+  .scenario-revenue {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 600; color: var(--gold); display: block;
+  }
+  .scenario-label {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.15em;
+    color: var(--muted); text-transform: uppercase; margin-bottom: 1.5rem; display: block;
+  }
+  .scenario-detail {
+    font-size: 0.78rem; color: var(--muted); line-height: 1.6;
+  }
+  .scenario-detail strong { color: var(--text-body); }
+
+  /* ─── CALLOUT ────────────────────────────────────────────── */
+  .callout {
+    background: var(--navy-mid); border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    padding: 2rem 2.5rem; margin: 3rem 0;
+  }
+  .callout p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-style: italic; color: var(--white); line-height: 1.7;
+  }
+  .callout cite {
+    display: block; margin-top: 0.8rem;
+    font-style: normal; font-size: 0.7rem;
+    letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase;
+  }
+
+  /* ─── NEXT STEPS ─────────────────────────────────────────── */
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .step-card {
+    background: var(--navy-mid); padding: 2rem;
+    border-bottom: 2px solid var(--border);
+    transition: border-color .2s, transform .2s;
+  }
+  .step-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: rgba(200,150,12,0.2);
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em;
+    color: var(--white); text-transform: uppercase; margin-bottom: 0.8rem;
+  }
+  .step-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+  /* ─── FOOTER ──────────────────────────────────────────────── */
+  footer {
+    background: var(--navy-mid);
+    border-top: 1px solid var(--border);
+    padding: 3rem 6rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-weight: 300; color: var(--white);
+  }
+  .footer-brand span { color: var(--gold); }
+  .footer-meta {
+    font-size: 0.7rem; color: var(--muted); text-align: right; line-height: 1.8;
+  }
+  .footer-meta strong { color: var(--gold); display: block; }
+
+  /* ─── SUB-HEADINGS ───────────────────────────────────────── */
+  h3.sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; color: var(--white);
+    margin-bottom: 1rem; margin-top: 2rem;
+  }
+  h3.sub::after {
+    content: ''; display: block; width: 24px; height: 2px;
+    background: var(--gold); margin-top: 0.5rem;
+  }
+
+  p.body {
+    font-size: 0.88rem; line-height: 1.75; color: var(--text-body); margin-bottom: 1.2rem;
+    max-width: 72ch;
+  }
+
+  /* ─── DIVIDER ────────────────────────────────────────────── */
+  .gold-divider {
+    border: none; height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin: 4rem 0;
+  }
+
+  /* ─── REVEAL ANIMATIONS ──────────────────────────────────── */
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── RESPONSIVE ──────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 0 2rem; }
+    .nav-links { display: none; }
+    .hero { padding: 0 2rem 4rem; }
+    .hero-stats { flex-wrap: wrap; }
+    section { padding: 4rem 2rem; }
+    section.full { padding: 4rem 2rem; }
+    .exec-grid, .two-col, .three-col, .steps-grid { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: 1fr; }
+    .geo-card { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-meta { text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Hormuz Bypass — Infrastructure Proposal</div>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#technical">Technical</a></li>
+    <li><a href="#financial">Financial</a></li>
+    <li><a href="#geopolitics">Geopolitics</a></li>
+    <li><a href="#risks">Risks</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+  <div class="nav-tag">Confidential</div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Schematic canal map -->
+  <div class="hero-map">
+    <svg viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Gulf of Oman coastline -->
+      <path d="M 480 60 Q 520 80 540 120 Q 560 160 550 200 Q 540 250 520 290 Q 500 330 470 360" stroke="#c8960c" stroke-width="1.5" fill="none" opacity="0.6"/>
+      <!-- Persian Gulf coastline -->
+      <path d="M 60 180 Q 80 160 120 150 Q 160 140 200 145 Q 240 148 280 152" stroke="#c8960c" stroke-width="1.5" fill="none" opacity="0.6"/>
+      <!-- Hajar mountains (hatch) -->
+      <g opacity="0.4" stroke="#c8960c" stroke-width="0.8">
+        <line x1="300" y1="100" x2="320" y2="130"/>
+        <line x1="320" y1="90" x2="345" y2="125"/>
+        <line x1="345" y1="95" x2="365" y2="130"/>
+        <line x1="310" y1="130" x2="330" y2="165"/>
+        <line x1="335" y1="125" x2="358" y2="162"/>
+        <line x1="360" y1="128" x2="380" y2="168"/>
+        <line x1="380" y1="120" x2="400" y2="158"/>
+        <line x1="400" y1="115" x2="418" y2="152"/>
+        <line x1="298" y1="160" x2="315" y2="195"/>
+        <line x1="318" y1="162" x2="340" y2="198"/>
+        <line x1="344" y1="165" x2="364" y2="200"/>
+        <line x1="368" y1="162" x2="388" y2="198"/>
+        <line x1="395" y1="155" x2="415" y2="192"/>
+      </g>
+      <!-- Canal route: Persian Gulf → Hajar → Fujairah -->
+      <path class="canal-path" d="M 160 148 Q 220 148 260 155 Q 300 162 330 180 Q 360 200 380 230 Q 400 260 420 280 Q 440 300 465 320" stroke="#c8960c" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Terminals -->
+      <circle cx="160" cy="148" r="6" fill="#c8960c" opacity="0.9"/>
+      <circle cx="465" cy="320" r="6" fill="#c8960c" opacity="0.9"/>
+      <!-- Labels -->
+      <text x="100" y="138" fill="#c8960c" font-size="11" font-family="Barlow Condensed, sans-serif" letter-spacing="1" opacity="0.9">PERSIAN GULF</text>
+      <text x="450" y="355" fill="#c8960c" font-size="11" font-family="Barlow Condensed, sans-serif" letter-spacing="1" opacity="0.9">FUJAIRAH</text>
+      <text x="310" y="195" fill="#c8960c" font-size="10" font-family="Barlow Condensed, sans-serif" letter-spacing="1" opacity="0.6" transform="rotate(-28 310 195)">HAJAR RANGE</text>
+      <!-- Distance indicator -->
+      <line x1="160" y1="410" x2="465" y2="410" stroke="#c8960c" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,4"/>
+      <text x="280" y="428" fill="#c8960c" font-size="10" font-family="Barlow Condensed, sans-serif" letter-spacing="2" opacity="0.7" text-anchor="middle">~180 KM</text>
+    </svg>
+  </div>
+
+  <div class="hero-eyebrow">
+    <div class="hero-eyebrow-line"></div>
+    <span>Infrastructure Proposal — UAE &amp; Sultanate of Oman</span>
+  </div>
+
+  <h1 class="hero-title">
+    UAE / Oman<br>
+    <em>Canal Bypass</em>
+  </h1>
+
+  <p class="hero-subtitle">
+    Persian Gulf to Gulf of Oman — Bypassing the Strait of Hormuz
+  </p>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-val">~180km</span>
+      <span class="hero-stat-label">Canal Length</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">$200–300B</span>
+      <span class="hero-stat-label">Estimated Capital Cost</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">$3–5B/yr</span>
+      <span class="hero-stat-label">Projected Toll Revenue</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-val">15–20yr</span>
+      <span class="hero-stat-label">Construction Timeline</span>
+    </div>
+  </div>
+
+  <div class="hero-cta">
+    <a class="btn-primary" href="#overview">Read the Proposal</a>
+    <a class="btn-ghost" href="#financial">Financial Model</a>
+  </div>
+
+  <div class="scroll-ind">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- EXECUTIVE SUMMARY -->
+<div class="exec-band" id="overview">
+  <div class="exec-band-inner">
+    <div class="exec-label">Executive Summary</div>
+    <div class="exec-grid">
+      <div>
+        <div class="exec-body">
+          This proposal sets out the strategic, technical, and financial case for constructing a deep-draft maritime canal connecting the Persian Gulf to the Gulf of Oman, traversing northern UAE and Omani territory.
+          <br><br>
+          The canal would provide a fully sovereign bypass of the Strait of Hormuz — the world's most critical and vulnerable oil transit chokepoint — and establish the Gulf states as permanent, independent controllers of their own export infrastructure.
+          <br><br>
+          Beyond commercial returns, the project delivers a decisive geopolitical benefit: permanently nullifying Iran's ability to threaten closure of the Strait of Hormuz.
+        </div>
+      </div>
+      <div class="exec-meta">
+        <div class="exec-meta-row">
+          <span class="exec-meta-key">Document Type</span>
+          <span class="exec-meta-val">Feasibility &amp; Investment Proposal</span>
+        </div>
+        <div class="exec-meta-row">
+          <span class="exec-meta-key">Project Scope</span>
+          <span class="exec-meta-val">Regional Mega-Infrastructure — Transnational</span>
+        </div>
+        <div class="exec-meta-row">
+          <span class="exec-meta-key">Estimated Cost</span>
+          <span class="exec-meta-val">USD 200–300 Billion</span>
+        </div>
+        <div class="exec-meta-row">
+          <span class="exec-meta-key">Construction</span>
+          <span class="exec-meta-val">15–20 Years</span>
+        </div>
+        <div class="exec-meta-row">
+          <span class="exec-meta-key">Annual Revenue (mature)</span>
+          <span class="exec-meta-val">USD 3–5 Billion</span>
+        </div>
+        <div class="exec-meta-row">
+          <span class="exec-meta-key">Sponsoring Jurisdictions</span>
+          <span class="exec-meta-val">UAE &amp; Sultanate of Oman</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 1: PROJECT OVERVIEW -->
+<section>
+  <div class="section-header reveal">
+    <div class="section-num">01</div>
+    <div class="section-head-text">
+      <div class="gold-rule"></div>
+      <h2>Project Overview &amp; Strategic Rationale</h2>
+      <p>Why the world's most critical energy transit corridor demands an alternative.</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="reveal">
+      <h3 class="sub">Background</h3>
+      <p class="body">Approximately 17–20 million barrels of oil per day transit the Strait of Hormuz — roughly 20% of global petroleum consumption. The Strait, at its narrowest only 33 km wide, is entirely controllable by Iran and has been subject to repeated closure threats, naval incidents, and tanker seizures. A single sustained disruption would trigger a global energy crisis.</p>
+      <p class="body">An existing partial solution — the Abu Dhabi Crude Oil Pipeline (Habshan–Fujairah, commissioned 2012) — already bypasses Hormuz for UAE crude. That pipeline cost approximately USD 3.3 billion and carries up to 1.5 million bpd. The proposed canal would be orders of magnitude more capable: fully navigable by any vessel class, accessible to all GCC exporters, and capable of handling dry cargo, LNG, and container traffic.</p>
+
+      <div class="callout">
+        <p>"The canal concept was noted as a means of reducing Iran's influence on the flow of oil from the region — and of eliminating its chokepoint leverage permanently."</p>
+        <cite>— UAE Geopolitical Analysis, Will Ward, 2008</cite>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-1">
+      <h3 class="sub">Project Objectives</h3>
+      <table class="data-table">
+        <tr>
+          <th>Objective</th>
+          <th>Category</th>
+        </tr>
+        <tr><td>Sovereign, multi-commodity maritime alternative to Hormuz</td><td style="color:var(--gold)">Primary</td></tr>
+        <tr><td>Toll revenue sufficient to service capital investment</td><td style="color:var(--gold)">Financial</td></tr>
+        <tr><td>Establish Fujairah as world-class transshipment hub</td><td style="color:var(--gold)">Commercial</td></tr>
+        <tr><td>Strengthen GCC energy security for all member states</td><td style="color:var(--gold)">Strategic</td></tr>
+        <tr><td>Comply with UAE, Oman &amp; international environmental standards</td><td style="color:var(--gold)">Environmental</td></tr>
+      </table>
+
+      <h3 class="sub">National Strategy Alignment</h3>
+      <p class="body">The project directly supports the <strong style="color:var(--white)">UAE We the UAE 2031</strong> vision (infrastructure leadership, economic diversification) and <strong style="color:var(--white)">Oman Vision 2040</strong> (logistics hub development, revenue diversification beyond hydrocarbons). It aligns with GCC collective energy security frameworks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: TECHNICAL -->
+<section id="technical" style="background: var(--navy-mid); max-width:100%; padding: 6rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-num">02</div>
+      <div class="section-head-text">
+        <div class="gold-rule"></div>
+        <h2>Technical Scope &amp; Engineering</h2>
+        <p>Route alignment, canal dimensions, and the five major engineering workstreams.</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h3 class="sub">Route Alignment</h3>
+      <p class="body">The preferred alignment runs approximately 180 km from the northern UAE coast (Ajman / Ras al-Khaimah coastal zone) eastward through the Hajar Mountain range to Fujairah on the Gulf of Oman. This route remains entirely within UAE and Omani sovereign territory.</p>
+    </div>
+
+    <div class="reveal">
+      <table class="data-table" style="margin-top:1.5rem;">
+        <thead>
+          <tr>
+            <th>Segment</th>
+            <th>Location</th>
+            <th>Approx. Length</th>
+            <th>Primary Challenge</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Western Terminal</td><td>Ajman / Ras al-Khaimah coast</td><td>~20 km</td><td>Dredging &amp; port construction</td></tr>
+          <tr><td>Hajar Crossing</td><td>Hajar Mountain range (peaks ~1,900 m)</td><td>~120 km</td><td>Lock system / tunnelling</td></tr>
+          <tr><td>Eastern Terminal</td><td>Fujairah / Gulf of Oman coast</td><td>~40 km</td><td>Deep-water port expansion</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="gold-divider">
+
+    <div class="reveal">
+      <h3 class="sub">Canal Dimensions</h3>
+      <div class="kpi-row" style="margin: 1.5rem 0 3rem;">
+        <div class="kpi-card">
+          <span class="kpi-card-val">150 m</span>
+          <span class="kpi-card-label">Channel Width</span>
+          <div class="kpi-card-desc">Minimum navigable channel with wider passing bays at 20 km intervals for bidirectional traffic.</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-card-val">25 m</span>
+          <span class="kpi-card-label">Channel Depth</span>
+          <div class="kpi-card-desc">Sufficient for VLCC-class tankers and large LNG carriers — the most demanding vessel classes in global trade.</div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-card-val">Multi-stage</span>
+          <span class="kpi-card-label">Lock System</span>
+          <div class="kpi-card-desc">Multi-stage locks to overcome elevation changes through the Hajar range, combined with deep tunnelling.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h3 class="sub">Key Engineering Workstreams</h3>
+      <div class="three-col">
+        <div class="workstream">
+          <div class="workstream-icon">⛏️</div>
+          <h3>Excavation &amp; Locks</h3>
+          <p>Peak elevations of ~1,900 m require multi-stage locks and tunnelling. Excavation volume estimated at ~30× the Panama Canal expansion — placing this among the largest civil engineering works in history.</p>
+        </div>
+        <div class="workstream">
+          <div class="workstream-icon">💧</div>
+          <h3>Water Supply</h3>
+          <p>In an arid environment receiving 100–150 mm rainfall annually, dedicated desalination plants, pumping infrastructure, and enclosed freshwater reservoirs are required at each lock stage.</p>
+        </div>
+        <div class="workstream">
+          <div class="workstream-icon">🚢</div>
+          <h3>Port Infrastructure</h3>
+          <p>Both termini require purpose-built deep-water berths, tanker storage, customs facilities, and road/rail connections. Port construction costs estimated at USD 5–10 billion per terminus.</p>
+        </div>
+        <div class="workstream">
+          <div class="workstream-icon">🛣️</div>
+          <h3>Road &amp; Utility Corridor</h3>
+          <p>A parallel road corridor alongside the canal alignment, including approximately 20 road tunnels through the Hajar range based on comparable Saudi canal study precedents.</p>
+        </div>
+        <div class="workstream">
+          <div class="workstream-icon">⚡</div>
+          <h3>Power &amp; Navigation</h3>
+          <p>High-capacity power supply (solar and grid) for desalination and pumping stations, plus Vessel Traffic Management Systems (VTMS), navigation control centres, and emergency response infrastructure.</p>
+        </div>
+        <div class="workstream">
+          <div class="workstream-icon">🏗️</div>
+          <h3>Operational Settlements</h3>
+          <p>Staff accommodation townships, customs zones, and logistics parks at each terminus — comparable in scale to purpose-built industrial cities.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: FINANCIAL -->
+<section id="financial">
+  <div class="section-header reveal">
+    <div class="section-num">03</div>
+    <div class="section-head-text">
+      <div class="gold-rule"></div>
+      <h2>Financial Analysis</h2>
+      <p>Capital expenditure breakdown, revenue projections, and investment structure.</p>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <h3 class="sub">Capital Expenditure Estimate</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Cost Component</th>
+          <th>Estimated Cost (USD)</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Excavation &amp; earthworks</td><td style="color:var(--text-body)">~$80–120B</td><td>Est. 570M m³ removal (~30× Panama Canal expansion)</td></tr>
+        <tr><td>Lock &amp; tunnel construction</td><td style="color:var(--text-body)">~$40–60B</td><td>Multi-stage locks + ship tunnels through Hajar range</td></tr>
+        <tr><td>Water supply infrastructure</td><td style="color:var(--text-body)">~$10–20B</td><td>Desalination plants, pumping stations, reservoirs</td></tr>
+        <tr><td>Western terminal &amp; port works</td><td style="color:var(--text-body)">~$5–10B</td><td>New deepwater Gulf-side berths, storage &amp; logistics</td></tr>
+        <tr><td>Eastern terminal (Fujairah)</td><td style="color:var(--text-body)">~$5–10B</td><td>Major port expansion + VLCC/LNG berths</td></tr>
+        <tr><td>Ancillary (roads, power, VTS)</td><td style="color:var(--text-body)">~$10–20B</td><td>Parallel road corridor, tunnels, utilities, communications</td></tr>
+        <tr><td>Contingency (20%)</td><td style="color:var(--text-body)">~$30–50B</td><td>Geotechnical risk, inflation, scope adjustment</td></tr>
+        <tr class="total-row">
+          <td><strong>Total Estimated Capital Cost</strong></td>
+          <td class="gold"><strong>$200–300B</strong></td>
+          <td>Consistent with 2008 UAE analysis; updated for inflation</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="gold-divider">
+
+  <div class="reveal">
+    <h3 class="sub">Revenue Scenarios</h3>
+    <p class="body" style="margin-bottom:2rem;">Revenue generated through vessel transit tolls, port concessions, real estate development at terminal zones, and public-private partnership arrangements with oil majors and GCC sovereign wealth funds.</p>
+    <div class="three-col">
+      <div class="scenario-card">
+        <span class="scenario-badge">Conservative</span>
+        <span class="scenario-revenue">$1–2B</span>
+        <span class="scenario-label">Annual Revenue (ramp-up)</span>
+        <div class="scenario-detail">
+          <strong>Volume:</strong> 5M bpd + 1,500 vessels/yr<br>
+          <strong>Toll rate:</strong> $0.50/bbl + per-vessel fee<br>
+          <strong>Period:</strong> Years 3–8 of operations
+        </div>
+      </div>
+      <div class="scenario-card base">
+        <span class="scenario-badge">Base Case ★</span>
+        <span class="scenario-revenue">$3–4B</span>
+        <span class="scenario-label">Annual Revenue (mature)</span>
+        <div class="scenario-detail">
+          <strong>Volume:</strong> 10M bpd + 3,000 vessels/yr<br>
+          <strong>Toll rate:</strong> $0.75/bbl + per-vessel fee<br>
+          <strong>Period:</strong> Years 8–20 of operations
+        </div>
+      </div>
+      <div class="scenario-card">
+        <span class="scenario-badge">Optimistic</span>
+        <span class="scenario-revenue">$5–7B</span>
+        <span class="scenario-label">Annual Revenue (full capacity)</span>
+        <div class="scenario-detail">
+          <strong>Volume:</strong> 15M bpd + 5,000 vessels/yr<br>
+          <strong>Toll rate:</strong> $1.00/bbl + per-vessel fee<br>
+          <strong>Period:</strong> Year 20+ of operations
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout reveal" style="margin-top:3rem;">
+    <p>The Panama Canal generated USD 3.18 billion in toll revenue in 2024 on far lower throughput volumes. This canal's strategic value and captive GCC oil flows justify a comparable or superior toll structure from an earlier stage of maturity.</p>
+    <cite>— Panama Canal Authority, Toll Revenue Report 2024</cite>
+  </div>
+
+  <div class="reveal" style="margin-top:3rem;">
+    <h3 class="sub">Funding &amp; Investment Structure</h3>
+    <div class="two-col" style="gap:2rem;">
+      <table class="data-table">
+        <thead><tr><th>Instrument</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>Sovereign equity</td><td>ADIA, PIF, QIA and GCC sovereign wealth funds</td></tr>
+          <tr><td>Project bonds</td><td>Rated by international credit agencies; toll-backed</td></tr>
+          <tr><td>Concession agreements</td><td>DP World, ADPC, PSA International</td></tr>
+          <tr><td>Offtake agreements</td><td>Oil major guaranteed throughput commitments</td></tr>
+          <tr><td>Islamic finance (Sukuk)</td><td>Regional investor participation instrument</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <p class="body">The financing structure mirrors the Panama Canal Authority model — a sovereign-controlled entity with ring-fenced revenue, independent credit standing, and concession rights granted to private port operators.</p>
+        <p class="body">GCC sovereign wealth funds represent the natural anchor investors: their USD 4+ trillion in combined assets, strategic interest in secure export routes, and long-dated investment mandates align precisely with this project's profile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: GEOPOLITICS -->
+<section id="geopolitics" style="background: var(--navy-mid); max-width:100%; padding: 6rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-num">04</div>
+      <div class="section-head-text">
+        <div class="gold-rule"></div>
+        <h2>Geopolitical Impact</h2>
+        <p>How the canal reshapes regional power dynamics and global energy security.</p>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="geo-card">
+        <div>
+          <div class="geo-actor">Iran</div>
+          <div class="geo-stance" style="color:#e05040;">Opposed</div>
+        </div>
+        <div class="geo-text">Tehran's primary strategic lever in the Gulf is the credible threat of Hormuz closure. The proposed canal directly and permanently negates this leverage. Iran would be expected to oppose the project through all available means — diplomatic pressure, threats to infrastructure, and potential naval provocations. Security of the canal's western approaches will require a standing naval protection framework, coordinated with GCC maritime forces and allied naval presence.</div>
+      </div>
+      <div class="geo-card">
+        <div>
+          <div class="geo-actor">GCC States</div>
+          <div class="geo-stance" style="color:#4caf50;">Supportive</div>
+        </div>
+        <div class="geo-text">Saudi Arabia, Kuwait, and Qatar — all Hormuz-dependent exporters — would be direct beneficiaries of canal access. The 2018 Saudi canal study explicitly identified this bypass route as enabling all three states to export oil without Hormuz exposure. A multilateral GCC Canal Authority, modelled on the Panama Canal Authority, would provide the governance framework for shared access and equitable revenue distribution.</div>
+      </div>
+      <div class="geo-card">
+        <div>
+          <div class="geo-actor">Oman</div>
+          <div class="geo-stance" style="color:var(--gold);">Conditional</div>
+        </div>
+        <div class="geo-text">Oman's Musandam peninsula and Fujairah-adjacent coastline are central to the eastern alignment. Oman stands to benefit from significant transit fee income, job creation, and enhanced port status. However, Oman's traditionally balanced foreign policy — including maintained diplomatic relations with Iran — may create tension. A bilateral UAE–Oman canal treaty with guaranteed revenue-sharing provisions is a prerequisite.</div>
+      </div>
+      <div class="geo-card">
+        <div>
+          <div class="geo-actor">Global Powers</div>
+          <div class="geo-stance" style="color:#4caf50;">Positive</div>
+        </div>
+        <div class="geo-text">Major oil-importing economies — the EU, China, Japan, India, and South Korea — would view a verified Hormuz bypass as a significant reduction in energy supply risk. The United States and allied navies would see reduced strategic exposure in the Gulf. Global shipping companies would benefit from lower war risk insurance premiums and improved transit predictability. International interest in co-financing or security guarantees is assessed as high.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: RISKS -->
+<section id="risks">
+  <div class="section-header reveal">
+    <div class="section-num">05</div>
+    <div class="section-head-text">
+      <div class="gold-rule"></div>
+      <h2>Environmental &amp; Feasibility Risks</h2>
+      <p>Identified risk factors and proposed mitigation strategies.</p>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <h3 class="sub">Environmental Risk Register</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Risk</th>
+          <th>Severity</th>
+          <th>Mitigation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Disruption of aflaj (ancient irrigation systems)</td>
+          <td><span class="tag-high">High</span></td>
+          <td>Pre-construction hydrological survey; protective diversions and aquifer monitoring</td>
+        </tr>
+        <tr>
+          <td>Marine ecosystem intrusion into desert environment</td>
+          <td><span class="tag-high">High</span></td>
+          <td>Engineered salinity barriers; enclosed lock stages; EIA-led species assessment</td>
+        </tr>
+        <tr>
+          <td>Hajar mountain habitat fragmentation</td>
+          <td><span class="tag-med">Medium</span></td>
+          <td>Minimum footprint routing; wildlife crossings; revegetation programme</td>
+        </tr>
+        <tr>
+          <td>Water evaporation in arid climate (100–150mm/yr rainfall)</td>
+          <td><span class="tag-med">Medium</span></td>
+          <td>Covered canal sections in high-evaporation zones; closed-loop lock water systems</td>
+        </tr>
+        <tr>
+          <td>Seismic activity in Hajar range</td>
+          <td><span class="tag-med">Medium</span></td>
+          <td>Geotechnical surveys; seismic-rated lock and tunnel design standards</td>
+        </tr>
+        <tr>
+          <td>Dust and erosion during construction</td>
+          <td><span class="tag-med">Medium</span></td>
+          <td>Staged excavation; dust suppression; real-time air quality monitoring</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col" style="margin-top:3rem;">
+    <div class="reveal">
+      <h3 class="sub">Engineering Feasibility</h3>
+      <p class="body">The canal is technically feasible. Comparable mega-projects — the Channel Tunnel (50 km undersea), the Three Gorges Dam, and the Panama Canal expansion — demonstrate that engineering at this scale is achievable. The primary feasibility constraint is economic: whether toll revenues over a 50-year operating horizon justify the capital investment, including construction risk and financing costs.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <h3 class="sub">Political Feasibility</h3>
+      <p class="body">Sustained political will across two sovereign governments (UAE and Oman), the broader GCC, and international financing institutions over a 15–20 year construction period is the most significant non-technical risk. A legally constituted Intergovernmental Canal Authority — with treaty protections, independent arbitration, and GCC Council backing — is a prerequisite for project advancement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: ROADMAP -->
+<section id="roadmap" style="background: var(--navy-mid); max-width:100%; padding: 6rem;">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div class="section-header reveal">
+      <div class="section-num">06</div>
+      <div class="section-head-text">
+        <div class="gold-rule"></div>
+        <h2>Implementation Roadmap</h2>
+        <p>A five-phase programme from treaty formation to commercial operations.</p>
+      </div>
+    </div>
+
+    <div class="roadmap">
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-phase">Phase 1</div>
+        <div class="roadmap-time">Years 1–3</div>
+        <div class="roadmap-title">Foundation &amp; Treaty</div>
+        <div class="roadmap-desc">Prefeasibility study; bilateral UAE–Oman treaty negotiations; GCC Canal Authority formation; geotechnical surveys; Environmental &amp; Social Impact Assessment (ESIA); route finalisation and land reservation.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-phase">Phase 2</div>
+        <div class="roadmap-time">Years 3–6</div>
+        <div class="roadmap-title">Design &amp; Finance</div>
+        <div class="roadmap-desc">Final design and engineering; international tender process; financing close with anchor sovereign wealth funds; land acquisition; environmental clearance; concession negotiations with port operators.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-phase">Phase 3</div>
+        <div class="roadmap-time">Years 6–12</div>
+        <div class="roadmap-title">Primary Construction</div>
+        <div class="roadmap-desc">Primary excavation; lock and tunnel construction through the Hajar range; western terminal port works; desalination plant and water infrastructure installation; parallel road corridor.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-phase">Phase 4</div>
+        <div class="roadmap-time">Years 12–17</div>
+        <div class="roadmap-title">Completion &amp; Testing</div>
+        <div class="roadmap-desc">Eastern terminal construction at Fujairah; navigation system installation; canal filling and hydrological testing; trial vessel transits across all vessel classes; regulatory certification.</div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-dot"></div>
+        <div class="roadmap-phase">Phase 5</div>
+        <div class="roadmap-time">Year 18+</div>
+        <div class="roadmap-title">Commercial Operations</div>
+        <div class="roadmap-desc">Commercial operations launch; ramp-up to full traffic capacity; ongoing dredging and maintenance programme; concession reviews; long-term expansion planning.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: NEXT STEPS -->
+<section>
+  <div class="section-header reveal">
+    <div class="section-num">07</div>
+    <div class="section-head-text">
+      <div class="gold-rule"></div>
+      <h2>Conclusion &amp; Next Steps</h2>
+      <p>Recommended immediate actions to advance the project from proposal to prefeasibility.</p>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="callout">
+      <p>The UAE/Oman Canal Bypass represents the most strategically significant infrastructure project the Gulf region could undertake. It would permanently alter the geopolitical calculus of the Strait of Hormuz, deliver a world-class maritime trade asset to the GCC, generate sustained multi-billion-dollar annual revenues, and position Fujairah as one of the world's pre-eminent maritime hubs.</p>
+    </div>
+  </div>
+
+  <div class="steps-grid reveal" style="margin-top:3rem;">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-title">Commission Prefeasibility Study</div>
+      <div class="step-desc">Geotechnical surveys of the Hajar crossing and hydrological assessment of the full alignment. Establish baseline engineering and cost parameters.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-title">Initiate Bilateral Treaty Talks</div>
+      <div class="step-desc">Bilateral UAE–Oman negotiations to establish legal and governance framework for the Canal Authority. Appoint treaty counsel and diplomatic working group.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-title">GCC Member Engagement</div>
+      <div class="step-desc">Engage Saudi Arabia, Kuwait, and Qatar as co-investors and committed users. Establish expressions of interest for access concessions and equity participation.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-title">International Finance Outreach</div>
+      <div class="step-desc">Present the project to sovereign wealth funds and development finance institutions for expression of interest in the financing structure.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">05</div>
+      <div class="step-title">Commission ESIA</div>
+      <div class="step-desc">Independent environmental and social impact assessment in accordance with IFC Performance Standards, UAE Federal environmental law, and Oman's environmental regulations.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">06</div>
+      <div class="step-title">Appoint PMC</div>
+      <div class="step-desc">Appoint a project management consortium with demonstrated mega-infrastructure experience — comparable to the Channel Tunnel or Panama Canal expansion — to lead the prefeasibility phase.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    UAE / Oman <span>Canal Bypass</span><br>
+    <span style="font-size:0.8rem; color:var(--muted); font-family:'Barlow',sans-serif;">Infrastructure Proposal — Persian Gulf to Gulf of Oman</span>
+  </div>
+  <div class="footer-meta">
+    <strong>CONFIDENTIAL — FOR GOVERNMENT &amp; INVESTMENT REVIEW</strong>
+    Document Type: Feasibility &amp; Investment Proposal<br>
+    Sponsoring Jurisdictions: UAE &amp; Sultanate of Oman<br>
+    Sources: Gulf News, Saudi Canal Study (2018), Panama Canal Authority (2024), UAE–US Business Council
+  </div>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal, .roadmap-item').forEach(el => observer.observe(el));
+
+  // Stagger roadmap items
+  document.querySelectorAll('.roadmap-item').forEach((item, i) => {
+    item.style.transitionDelay = `${i * 0.15}s`;
+  });
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(10,22,40,0.98)';
+    } else {
+      nav.style.background = 'rgba(10,22,40,0.92)';
+    }
+  });
+
+  // Animated counter for hero stats
+  function animateCounter(el, target, suffix, duration = 1500) {
+    // Just make them fade in with the hero animation
+  }
+</script>
+</body>
+</html>
